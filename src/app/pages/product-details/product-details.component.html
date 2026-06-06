@@ -1,0 +1,29 @@
+<section class="section-block">
+  <div class="container">
+    <app-loading-spinner *ngIf="loading" message="Loading product details..." [fullscreen]="true"></app-loading-spinner>
+
+    <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+    <div class="row g-5 align-items-start" *ngIf="product && !loading">
+      <div class="col-lg-6">
+        <div class="detail-image-wrap">
+          <img [src]="imageUrl" [alt]="product.name" />
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <a routerLink="/products" class="back-link">&larr; Back to shop</a>
+        <span class="stock-pill" [class.out-of-stock]="!inStock">
+          {{ inStock ? product.stockQuantity + ' in stock' : 'Out of stock' }}
+        </span>
+        <h1>{{ product.name }}</h1>
+        <p class="detail-price">{{ product.price | currency:'INR':'symbol-narrow':'1.0-0' }}</p>
+        <p class="detail-description">{{ product.description }}</p>
+
+        <button type="button" class="btn btn-brand btn-lg" [disabled]="!inStock" (click)="buyNow()">
+          Buy Now
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

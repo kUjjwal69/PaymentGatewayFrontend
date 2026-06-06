@@ -1,0 +1,65 @@
+.panel {
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.panel-title {
+  font-size: 1.15rem;
+  margin-bottom: 1.25rem;
+}
+
+.summary-panel {
+  position: sticky;
+  top: 6rem;
+}
+
+.summary-item {
+  display: flex;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.summary-item img {
+  width: 5rem;
+  height: 5rem;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  background: var(--surface-muted);
+}
+
+.summary-item h3 {
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.summary-item p {
+  margin: 0 0 0.35rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.summary-row,
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 0;
+}
+
+.summary-total {
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+  font-size: 1.1rem;
+}
+
+.secure-note {
+  margin: 1.25rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}

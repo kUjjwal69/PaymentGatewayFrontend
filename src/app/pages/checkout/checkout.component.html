@@ -1,0 +1,84 @@
+<section class="page-header">
+  <div class="container">
+    <span class="section-kicker">Checkout</span>
+    <h1>Complete your order</h1>
+    <p class="page-subtitle">Enter your details and proceed to secure payment.</p>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="container">
+    <app-loading-spinner *ngIf="loading" message="Preparing checkout..." [fullscreen]="true"></app-loading-spinner>
+
+    <div *ngIf="error && !product" class="alert alert-danger">{{ error }}</div>
+
+    <div class="row g-4" *ngIf="product && !loading">
+      <div class="col-lg-7">
+        <div class="panel">
+          <h2 class="panel-title">Customer information</h2>
+          <form [formGroup]="checkoutForm" (ngSubmit)="placeOrder()" novalidate>
+            <div class="mb-3">
+              <label class="form-label" for="customerName">Full name</label>
+              <input id="customerName" type="text" class="form-control" formControlName="customerName" />
+              <div class="invalid-feedback d-block" *ngIf="checkoutForm.controls.customerName.touched && checkoutForm.controls.customerName.invalid">
+                Enter your full name.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="customerEmail">Email</label>
+              <input id="customerEmail" type="email" class="form-control" formControlName="customerEmail" />
+              <div class="invalid-feedback d-block" *ngIf="checkoutForm.controls.customerEmail.touched && checkoutForm.controls.customerEmail.invalid">
+                Enter a valid email address.
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label" for="customerPhone">Phone</label>
+              <input id="customerPhone" type="tel" class="form-control" formControlName="customerPhone" placeholder="10-digit mobile number" />
+              <div class="invalid-feedback d-block" *ngIf="checkoutForm.controls.customerPhone.touched && checkoutForm.controls.customerPhone.invalid">
+                Enter a valid 10-digit Indian mobile number.
+              </div>
+            </div>
+
+            <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+            <button type="submit" class="btn btn-brand btn-lg w-100" [disabled]="submitting">
+              {{ submitting ? 'Creating order...' : 'Place Order & Pay' }}
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="panel summary-panel">
+          <h2 class="panel-title">Order summary</h2>
+
+          <div class="summary-item">
+            <img [src]="imageUrl" [alt]="product.name" />
+            <div>
+              <h3>{{ product.name }}</h3>
+              <p>Qty: {{ quantity }}</p>
+              <strong>{{ product.price | currency:'INR':'symbol-narrow':'1.0-0' }}</strong>
+            </div>
+          </div>
+
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <strong>{{ totalAmount | currency:'INR':'symbol-narrow':'1.0-0' }}</strong>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <strong>Free</strong>
+          </div>
+          <div class="summary-total">
+            <span>Total</span>
+            <strong>{{ totalAmount | currency:'INR':'symbol-narrow':'1.0-0' }}</strong>
+          </div>
+
+          <p class="secure-note">Payments are processed securely via Razorpay.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

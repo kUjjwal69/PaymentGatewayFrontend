@@ -1,0 +1,17 @@
+<section class="result-page failed-page">
+  <div class="container">
+    <div class="result-card">
+      <div class="failed-icon">!</div>
+      <h1>Payment failed</h1>
+      <p class="result-text">{{ reason }}</p>
+
+      <div class="result-actions">
+        <button type="button" class="btn btn-brand" *ngIf="orderId" (click)="retryPayment()">
+          Retry Payment
+        </button>
+        <a routerLink="/checkout" class="btn btn-outline-brand">Back to Checkout</a>
+        <a routerLink="/products" class="btn btn-link">Browse Products</a>
+      </div>
+    </div>
+  </div>
+</section>

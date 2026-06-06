@@ -1,0 +1,20 @@
+<section class="payment-stage">
+  <div class="container">
+    <div class="stage-card">
+      <app-loading-spinner
+        *ngIf="loading || processing"
+        [message]="statusMessage"
+        [fullscreen]="true">
+      </app-loading-spinner>
+
+      <div *ngIf="error" class="text-center">
+        <div class="alert alert-danger">{{ error }}</div>
+      </div>
+
+      <div *ngIf="!loading && !processing && !error" class="text-center">
+        <h2>Payment window closed</h2>
+        <p class="text-secondary">If payment was not completed, you can retry from the failed payment page.</p>
+      </div>
+    </div>
+  </div>
+</section>

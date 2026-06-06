@@ -1,0 +1,52 @@
+.detail-image-wrap {
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: var(--surface-muted);
+  border: 1px solid var(--border-color);
+}
+
+.detail-image-wrap img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: var(--brand-primary);
+}
+
+.stock-pill {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(5, 150, 105, 0.1);
+  color: var(--brand-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.stock-pill.out-of-stock {
+  background: rgba(180, 83, 9, 0.12);
+  color: #b45309;
+}
+
+.detail-price {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0.5rem 0 1.25rem;
+}
+
+.detail-description {
+  color: var(--text-secondary);
+  line-height: 1.75;
+  margin-bottom: 2rem;
+  max-width: 36rem;
+}

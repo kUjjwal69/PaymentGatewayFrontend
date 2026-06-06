@@ -1,0 +1,47 @@
+<section class="result-page success-page">
+  <div class="container">
+    <app-loading-spinner *ngIf="loading" message="Loading order confirmation..." [fullscreen]="true"></app-loading-spinner>
+
+    <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+    <div class="result-card" *ngIf="order && !loading">
+      <div class="success-icon">
+        <span></span>
+      </div>
+      <h1>Payment successful</h1>
+      <p class="result-text">Thank you, {{ order.customerName }}. Your order has been confirmed.</p>
+
+      <div class="info-grid">
+        <div>
+          <span class="label">Order ID</span>
+          <strong>#{{ order.orderId }}</strong>
+        </div>
+        <div>
+          <span class="label">Receipt</span>
+          <strong>{{ order.receiptNumber }}</strong>
+        </div>
+        <div>
+          <span class="label">Amount paid</span>
+          <strong>{{ order.totalAmount | currency:'INR':'symbol-narrow':'1.0-0' }}</strong>
+        </div>
+        <div>
+          <span class="label">Payment ID</span>
+          <strong>{{ paymentId }}</strong>
+        </div>
+        <div>
+          <span class="label">Order date</span>
+          <strong>{{ order.orderDate | date:'medium' }}</strong>
+        </div>
+        <div>
+          <span class="label">Email</span>
+          <strong>{{ order.customerEmail }}</strong>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <a routerLink="/products" class="btn btn-brand">Continue Shopping</a>
+        <a routerLink="/" class="btn btn-outline-brand">Back to Home</a>
+      </div>
+    </div>
+  </div>
+</section>

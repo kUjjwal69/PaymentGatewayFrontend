@@ -1,0 +1,25 @@
+<section class="page-header">
+  <div class="container">
+    <span class="section-kicker">Shop</span>
+    <h1>All products</h1>
+    <p class="page-subtitle">Choose an item and proceed to secure checkout.</p>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="container">
+    <app-loading-spinner *ngIf="loading" message="Loading products..." [fullscreen]="true"></app-loading-spinner>
+    <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+    <div class="row g-4" *ngIf="!loading && !error">
+      <div class="col-md-6 col-xl-4" *ngFor="let product of products">
+        <app-product-card [product]="product" (buyNow)="onBuyNow($event)"></app-product-card>
+      </div>
+    </div>
+
+    <div *ngIf="!loading && !error && products.length === 0" class="empty-state">
+      <h3>No products available</h3>
+      <p>Add products through the backend API to populate the catalog.</p>
+    </div>
+  </div>
+</section>
